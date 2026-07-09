@@ -1,0 +1,450 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The animal-welfare cost of farmed mussels, benchmarked against octopus</title>
+<style>
+  :root{
+    --bg:#faf8f5; --panel:#ffffff; --ink:#1c1a17; --muted:#5f594f;
+    --line:#e4ded4; --line2:#cfc7b8;
+    --octo:#b0432e; --octo-soft:#e7c3ba;
+    --mussel:#1f7a8c; --mussel-soft:#bfe0e6;
+    --accent:#8a6d2f; --good:#3f7d4e;
+    --shade:#f1ece2;
+    --maxw:860px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16140f; --panel:#1e1b15; --ink:#ece7dd; --muted:#a49d8e;
+      --line:#332e25; --line2:#4a4335;
+      --octo:#e78a72; --octo-soft:#5c3228;
+      --mussel:#63c0d0; --mussel-soft:#1c4750;
+      --accent:#d3b56b; --good:#77c187;
+      --shade:#221f18;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#16140f; --panel:#1e1b15; --ink:#ece7dd; --muted:#a49d8e;
+    --line:#332e25; --line2:#4a4335; --octo:#e78a72; --octo-soft:#5c3228;
+    --mussel:#63c0d0; --mussel-soft:#1c4750; --accent:#d3b56b; --good:#77c187; --shade:#221f18;
+  }
+  :root[data-theme="light"]{
+    --bg:#faf8f5; --panel:#ffffff; --ink:#1c1a17; --muted:#5f594f;
+    --line:#e4ded4; --line2:#cfc7b8; --octo:#b0432e; --octo-soft:#e7c3ba;
+    --mussel:#1f7a8c; --mussel-soft:#bfe0e6; --accent:#8a6d2f; --good:#3f7d4e; --shade:#f1ece2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:18px; line-height:1.62;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:38px 22px 90px}
+  header.masthead{border-bottom:2px solid var(--line2); padding-bottom:22px; margin-bottom:8px}
+  .kicker{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    text-transform:uppercase; letter-spacing:.12em; font-size:12.5px; font-weight:600; color:var(--accent); margin:0 0 10px}
+  h1{font-size:31px; line-height:1.18; margin:0 0 12px; font-weight:700; letter-spacing:-.01em}
+  .dek{font-size:18.5px; color:var(--muted); margin:0}
+  .meta{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:13px; color:var(--muted); margin-top:16px; line-height:1.5}
+  h2{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:22px; font-weight:700; letter-spacing:-.01em; margin:52px 0 14px; padding-top:8px; border-top:1px solid var(--line)}
+  h3{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16.5px; font-weight:650; margin:30px 0 8px}
+  p{margin:0 0 15px}
+  a{color:var(--mussel); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:.06em}
+  strong{font-weight:700}
+  .lead{font-size:19.5px}
+  .callout{background:var(--panel); border:1px solid var(--line2); border-left:4px solid var(--accent);
+    border-radius:8px; padding:18px 20px; margin:22px 0}
+  .callout p:last-child{margin-bottom:0}
+  figure{margin:26px 0 30px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 16px 10px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:13px; color:var(--muted); margin-top:10px; padding:0 4px; line-height:1.5}
+  figcaption b{color:var(--ink)}
+  .tbl-scroll{overflow-x:auto; margin:18px 0; border:1px solid var(--line); border-radius:10px}
+  table{border-collapse:collapse; width:100%; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:14px; min-width:520px}
+  caption{caption-side:top; text-align:left; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:13.5px; font-weight:650; color:var(--ink); padding:12px 12px 6px}
+  th,td{padding:8px 11px; text-align:right; border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--shade); font-weight:650; border-bottom:1px solid var(--line2); white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tr.hi td{background:color-mix(in srgb,var(--accent) 12%,transparent); font-weight:650}
+  .eq{background:var(--shade); border:1px solid var(--line); border-radius:8px;
+    font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace; font-size:14.5px;
+    padding:12px 14px; margin:14px 0; overflow-x:auto; line-height:1.7}
+  .eq .c{color:var(--muted)}
+  .swatch{display:inline-block; width:11px; height:11px; border-radius:2px; vertical-align:baseline; margin-right:4px}
+  ul.notes{padding-left:20px; margin:14px 0}
+  ul.notes li{margin-bottom:9px}
+  .refs{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:13.5px; line-height:1.5}
+  .refs ol{padding-left:22px}
+  .refs li{margin-bottom:11px}
+  .tier{display:inline-block; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;
+    padding:1px 6px; border-radius:4px; border:1px solid var(--line2); color:var(--muted); margin-left:2px; white-space:nowrap}
+  .footer{margin-top:56px; padding-top:18px; border-top:1px solid var(--line);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:12.5px; color:var(--muted); line-height:1.55}
+  .pending{background:color-mix(in srgb,var(--accent) 10%,transparent); border:1px dashed var(--line2);
+    border-radius:6px; padding:2px 6px; font-family:ui-sans-serif,system-ui,sans-serif; font-size:12px; color:var(--muted)}
+  @media (max-width:560px){
+    body{font-size:16.5px} .wrap{padding:26px 15px 70px} h1{font-size:25px} h2{font-size:19px}
+  }
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker">Octopus full-cost account &middot; supporting analysis</p>
+  <h1>The animal-welfare cost of farmed mussels, benchmarked against octopus</h1>
+  <p class="dek">Applying one welfare-valuation method to both species. For octopus the welfare cost dwarfs the sale price at every setting. For mussels, under the evidence-supported assumptions, it stays below price.</p>
+  <p class="meta">Working note, 9 July 2026. Companion to the octopus full-cost account (Compassion in World Farming). Method: Animal Quality-Adjusted Life Year (AQALY). Every mussel figure is a conditional construction, not a measured cost: see the caveats.</p>
+</header>
+
+<p class="lead">The octopus account asks a single question: does the welfare cost of farming an animal exceed the private sale value of its meat? For farmed octopus the answer is yes by a wide margin, at every plausible setting. This note runs the identical method on mussels so the comparison is like for like, and asks whether the welfare cost is still a multiple of price or whether it is manageable.</p>
+
+<div class="callout">
+  <p style="margin-bottom:8px"><strong>Headline.</strong> Under the neural-weight proxy, the welfare cost of farmed mussels is about <strong>EUR 0.65 per kg</strong> against a first-sale price near <strong>EUR 1.00 per kg</strong>, so about two-thirds of price, and near zero once the low probability that a mussel is sentient is applied (about 2% of price). The same method gives farmed octopus a welfare cost of <strong>12 to 49 times price</strong> under the neuron proxy and <strong>430 to 1,800 times price</strong> under its species-specific moral weight.</p>
+  <p><strong>Calibrated answer.</strong> For mussels the welfare cost is manageable, not a multiple of price, under the assumptions the evidence supports. It reaches octopus-like multiples only under a contested moral weight that most assessors would reject for a brainless, sessile filter feeder. Read every mussel figure as a conditional upper bound.</p>
+</div>
+
+<h2>Figures</h2>
+
+<figure>
+  <svg viewBox="0 0 820 300" role="img" aria-label="Welfare cost as a multiple of first-sale price, log scale. Octopus far above price, mussel around and below it.">
+    <!-- shaded below-price region -->
+    <rect x="130" y="46" width="210" height="180" fill="var(--shade)"></rect>
+    <!-- decade gridlines -->
+    <g stroke="var(--line)" stroke-width="1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="var(--muted)" text-anchor="middle">
+      <line x1="130" y1="46" x2="130" y2="226"></line><text x="130" y="244">0.01&times;</text>
+      <line x1="235" y1="46" x2="235" y2="226"></line><text x="235" y="244">0.1&times;</text>
+      <line x1="340" y1="46" x2="340" y2="226" stroke="var(--ink)" stroke-width="1.6"></line><text x="340" y="244" fill="var(--ink)" font-weight="700">1&times; price</text>
+      <line x1="445" y1="46" x2="445" y2="226"></line><text x="445" y="244">10&times;</text>
+      <line x1="550" y1="46" x2="550" y2="226"></line><text x="550" y="244">100&times;</text>
+      <line x1="655" y1="46" x2="655" y2="226"></line><text x="655" y="244">1,000&times;</text>
+      <line x1="760" y1="46" x2="760" y2="226"></line><text x="760" y="244">10,000&times;</text>
+    </g>
+    <text x="130" y="34" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="var(--muted)">below price</text>
+    <text x="352" y="34" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="var(--muted)">above price &rarr;</text>
+
+    <!-- Octopus species moral weight: 430-1800 -->
+    <g>
+      <rect x="616" y="62" width="66" height="20" rx="4" fill="var(--octo)"></rect>
+      <text x="608" y="77" text-anchor="end" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="var(--ink)">Octopus, species weight</text>
+      <text x="690" y="77" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="var(--octo)">430&ndash;1,800&times;</text>
+    </g>
+    <!-- Octopus neuron proxy: 12-49 -->
+    <g>
+      <rect x="453" y="104" width="64" height="20" rx="4" fill="var(--octo)" opacity="0.62"></rect>
+      <text x="445" y="119" text-anchor="end" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="var(--ink)">Octopus, neuron proxy</text>
+      <text x="525" y="119" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="var(--octo)">12&ndash;49&times;</text>
+    </g>
+    <!-- Mussel neuron proxy std commercial: 0.1-1.1, central dot 0.65 -->
+    <g>
+      <rect x="235" y="160" width="109" height="20" rx="4" fill="var(--mussel)" opacity="0.5"></rect>
+      <circle cx="320" cy="170" r="6" fill="var(--mussel)"></circle>
+      <text x="227" y="175" text-anchor="end" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="var(--ink)">Mussel, neuron proxy</text>
+      <text x="352" y="156" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="var(--mussel)">0.65&times; central (0.1&ndash;1.1&times;)</text>
+    </g>
+    <!-- mussel sentience-adjusted marker ~0.02x -->
+    <g>
+      <line x1="162" y1="196" x2="162" y2="212" stroke="var(--mussel)" stroke-width="2"></line>
+      <circle cx="162" cy="204" r="4" fill="var(--mussel)"></circle>
+      <text x="172" y="208" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5" fill="var(--muted)">mussel, sentience-adjusted &asymp; 2% of price</text>
+    </g>
+  </svg>
+  <figcaption><b>Figure 1. Welfare cost as a multiple of first-sale price (log scale).</b> Bars show the plausible range; the dot is the central estimate. The octopus cost exceeds price at every setting (the most conservative corner of all, least-bad welfare with a fifth-percentile moral weight, is still about 8 times price). The mussel cost straddles price under a precautionary reading and falls to roughly 2% of price once the probability of sentience is applied. <span class="swatch" style="background:var(--octo)"></span>octopus &nbsp; <span class="swatch" style="background:var(--mussel)"></span>mussel.</figcaption>
+</figure>
+
+<figure>
+  <svg viewBox="0 0 820 250" role="img" aria-label="AQALY welfare score of the farmed life per year. Octopus entirely worse than death, mussel straddles the neutral line.">
+    <!-- axis -->
+    <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="var(--muted)" text-anchor="middle">
+      <line x1="110" y1="176" x2="770" y2="176" stroke="var(--line2)" stroke-width="1"></line>
+      <!-- ticks at -1.5,-1.0,-0.5,0,0.5 -->
+      <line x1="196" y1="172" x2="196" y2="180" stroke="var(--line2)"></line><text x="196" y="196">-1.5</text>
+      <line x1="339" y1="172" x2="339" y2="180" stroke="var(--line2)"></line><text x="339" y="196">-1.0</text>
+      <line x1="483" y1="172" x2="483" y2="180" stroke="var(--line2)"></line><text x="483" y="196">-0.5</text>
+      <line x1="626" y1="52" x2="626" y2="182" stroke="var(--ink)" stroke-width="1.6"></line>
+      <text x="626" y="210" fill="var(--ink)" font-weight="700">0 = death-equivalent</text>
+      <line x1="770" y1="172" x2="770" y2="180" stroke="var(--line2)"></line><text x="762" y="196">+0.5</text>
+    </g>
+    <text x="150" y="46" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="var(--muted)">&larr; worse than death</text>
+    <text x="734" y="46" text-anchor="end" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" fill="var(--muted)">life worth living &rarr;</text>
+
+    <!-- Octopus bar: -1.71 to -0.42 (x 136 to 506), central Mid -1.19 (x 285) -->
+    <rect x="136" y="74" width="370" height="26" rx="5" fill="var(--octo)" opacity="0.72"></rect>
+    <circle cx="285" cy="87" r="6" fill="var(--octo)"></circle>
+    <text x="146" y="66" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="var(--ink)" font-weight="650">Octopus farmed life</text>
+    <text x="512" y="91" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="var(--octo)">-0.42 to -1.71/yr</text>
+
+    <!-- Mussel bar: -0.72 to +0.36 (x 420 to 730), central -0.08 (x 604) -->
+    <rect x="420" y="120" width="310" height="26" rx="5" fill="var(--mussel)" opacity="0.6"></rect>
+    <circle cx="604" cy="133" r="6" fill="var(--mussel)"></circle>
+    <text x="420" y="112" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="var(--ink)" font-weight="650">Mussel farmed life</text>
+    <text x="410" y="137" text-anchor="end" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="var(--mussel)">+0.36 to -0.72/yr</text>
+  </svg>
+  <figcaption><b>Figure 2. Welfare score of the farmed life (AQALY per year).</b> One is the best attainable life, zero is death-equivalent, negative is a life worse than death. The octopus range lies entirely below zero, so a farmed octopus life is scored as worse than not living. The mussel range crosses zero, so under standard commercial conditions the life is close to neutral and its sign is uncertain; the central grading is just below zero. Dots mark the central case.</figcaption>
+</figure>
+
+<figure>
+  <svg viewBox="0 0 820 260" role="img" aria-label="Moral weight ladder, log scale, human equals one. Mussel neuron proxy is about 244000 times below the octopus species weight.">
+    <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="var(--muted)" text-anchor="middle">
+      <line x1="140" y1="150" x2="740" y2="150" stroke="var(--line2)" stroke-width="1"></line>
+      <line x1="140" y1="146" x2="140" y2="154" stroke="var(--line2)"></line><text x="140" y="170">10&#8315;&#8311;</text>
+      <line x1="226" y1="146" x2="226" y2="154" stroke="var(--line2)"></line><text x="226" y="170">10&#8315;&#8310;</text>
+      <line x1="311" y1="146" x2="311" y2="154" stroke="var(--line2)"></line><text x="311" y="170">10&#8315;&#8309;</text>
+      <line x1="397" y1="146" x2="397" y2="154" stroke="var(--line2)"></line><text x="397" y="170">10&#8315;&#8308;</text>
+      <line x1="483" y1="146" x2="483" y2="154" stroke="var(--line2)"></line><text x="483" y="170">10&#8315;&#179;</text>
+      <line x1="569" y1="146" x2="569" y2="154" stroke="var(--line2)"></line><text x="569" y="170">10&#8315;&#178;</text>
+      <line x1="654" y1="146" x2="654" y2="154" stroke="var(--line2)"></line><text x="654" y="170">10&#8315;&#185;</text>
+      <line x1="740" y1="146" x2="740" y2="154" stroke="var(--ink)"></line><text x="740" y="170" fill="var(--ink)">1 (human)</text>
+    </g>
+
+    <!-- Mussel neuron proxy 8.7e-7 (x221), bracket 1.2e-7 (147) to 3.5e-6 (272) -->
+    <line x1="147" y1="150" x2="272" y2="150" stroke="var(--mussel)" stroke-width="4" opacity="0.5"></line>
+    <circle cx="221" cy="150" r="6.5" fill="var(--mussel)"></circle>
+    <text x="221" y="128" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="var(--mussel)">Mussel</text>
+    <text x="221" y="112" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="var(--muted)">neuron proxy 9&times;10&#8315;&#8311;</text>
+
+    <!-- silkworm 0.002 (x509), RP lowest -->
+    <circle cx="509" cy="150" r="4.5" fill="var(--muted)"></circle>
+    <text x="509" y="196" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="var(--muted)">silkworm 0.002</text>
+    <line x1="509" y1="154" x2="509" y2="188" stroke="var(--line2)" stroke-width="1"></line>
+
+    <!-- Octopus neuron proxy 0.0058 (x548) -->
+    <circle cx="548" cy="150" r="5.5" fill="var(--octo)" opacity="0.7"></circle>
+    <text x="548" y="128" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="var(--octo)">octopus, neuron 0.006</text>
+
+    <!-- Octopus species 0.213 (x682) -->
+    <circle cx="682" cy="150" r="6.5" fill="var(--octo)"></circle>
+    <text x="682" y="128" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="var(--octo)">Octopus</text>
+    <text x="682" y="112" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="var(--muted)">species weight 0.213</text>
+
+    <!-- other RP taxa small ticks: carp 0.089(650), chicken 0.332(699), pig 0.515(715) -->
+    <g fill="var(--muted)" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10" text-anchor="middle">
+      <circle cx="650" cy="150" r="3" fill="var(--muted)"></circle>
+      <circle cx="699" cy="150" r="3" fill="var(--muted)"></circle>
+      <circle cx="715" cy="150" r="3" fill="var(--muted)"></circle>
+      <text x="650" y="212">carp 0.09</text>
+      <text x="707" y="226">chicken 0.33, pig 0.52</text>
+    </g>
+
+    <!-- gap annotation -->
+    <path d="M221 236 L682 236" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"></path>
+    <text x="451" y="252" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5" fill="var(--accent)">about 244,000&times; gap</text>
+  </svg>
+  <figcaption><b>Figure 3. Moral weight (welfare range, human = 1; log scale).</b> Rethink Priorities scores eleven farmed taxa; no bivalve is among them. The mussel neuron proxy (about 9&times;10&#8315;&#8311;) is roughly 244,000 times below the octopus species estimate and about 6,600 times below even the octopus neuron proxy. The silkworm, the least-weighty animal Rethink Priorities has scored, is still about 2,000 times heavier than the mussel proxy.</figcaption>
+</figure>
+
+<h2>Notes</h2>
+
+<h3>The method and its equations</h3>
+<p>The welfare cost per animal is the product of three terms: the lifetime welfare deficit in the animal's own units, a moral weight that converts those units to a human-equivalent scale, and a monetary value per human quality-adjusted life year. The welfare deficit is scored with the Animal Quality-Adjusted Life Year framework (Espinosa, Browning and Treich 2025; monetisation from Budolfson et al. 2024), which grades four welfare domains on a nine-point scale and aggregates them to a welfare score per year.</p>
+
+<p>The score for a welfare state, written as four grades for Nutrition, Environment, Health and Behaviour (each 1 for the best attainable to 9 for the most severe negative, 5 neutral), is:</p>
+<div class="eq">S = 1 + &beta;<sub>Nutrition</sub> + &beta;<sub>Environment</sub> + &beta;<sub>Health</sub> + &beta;<sub>Behaviour</sub>
+<span class="c">&nbsp;&nbsp;// &beta; is the grade coefficient from the table below; S = 1 best life, 0 death-equivalent, negative worse than death</span></div>
+
+<p>The monetary welfare cost of one farmed animal over its life, and per kilogram of product:</p>
+<div class="eq">cost per animal (EUR) = |S| &times; L &times; w &times; V
+cost per kg (EUR)     = cost per animal &times; n
+<span class="c">L</span> = life in years&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">w</span> = moral weight (human = 1)
+<span class="c">V</span> = EUR 147,000 per human quality-adjusted life year
+<span class="c">n</span> = animals per kg of product</div>
+
+<p>Where no species moral weight exists, it is set by a neural-weight proxy, and the sentience-adjusted and break-even variants are:</p>
+<div class="eq">w = neurons(species) / 86,000,000,000        <span class="c">// human neuron count</span>
+sentience-adjusted cost = cost &times; P(sentience)
+break-even moral weight w* = price / ( |S| &times; L &times; V &times; n )   <span class="c">// w above w* means cost exceeds price</span></div>
+
+<p>The value of EUR 147,000 per quality-adjusted life year is the lower-bound figure the framework itself adopts, so the resulting costs are conservative. The engine reproduces the published octopus benchmark to the digit before any mussel input is entered: the framework's own caged-broiler worked example (state 7/9/7/9) computes to a score of -1.157 per year.</p>
+
+<h3>AQALY domain coefficients (merged sample, the authors' adopted estimates)</h3>
+<div class="tbl-scroll">
+  <table>
+    <caption>Coefficient &beta; added to the score at each grade. Grade 1 contributes 0; even grades (2, 4, 6, 8) are the linear interpolation of their neighbours, since the underlying survey estimated only grades 3, 5, 7 and 9.</caption>
+    <thead><tr><th>Domain</th><th>Grade 3 (mild +)</th><th>Grade 5 (neutral)</th><th>Grade 7 (mild &minus;)</th><th>Grade 9 (severe &minus;)</th></tr></thead>
+    <tbody>
+      <tr><td>Nutrition</td><td>-0.1025</td><td>-0.1502</td><td>-0.2399</td><td>-0.7148</td></tr>
+      <tr><td>Environment</td><td>-0.1627</td><td>-0.2179</td><td>-0.3422</td><td>-0.7392</td></tr>
+      <tr><td>Health</td><td>-0.0454</td><td>-0.1440</td><td>-0.2976</td><td>-0.8502</td></tr>
+      <tr><td>Behaviour</td><td>-0.1148</td><td>-0.2529</td><td>-0.3697</td><td>-0.8806</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Welfare scoring: how each species is graded and how the grades become a score</h3>
+<p>Each grade maps to a coefficient in the table, and the four coefficients sum with the base value of 1 to give the score. A farmed octopus is a solitary predator held in communal tanks with cannibalism, no dens and no validated humane slaughter, so it grades as severely negative on environment, health and behaviour, and its score lies well below death-equivalent. A farmed mussel grows attached by byssal threads to ropes or poles in open seawater, filter-feeding in place for roughly 12 to 24 months; it is sessile by nature, so confinement frustrates little of its repertoire and no feed is withheld. The identifiable harms are periodic handling with air exposure and a kill that uses no stunning (boiling, steaming, freezing or live sale), which is why the health domain carries the most weight and the whole life falls close to neutral.</p>
+
+<div class="tbl-scroll">
+  <table>
+    <caption>Octopus welfare states (farmed <i>O. vulgaris</i>, recirculating grow-out). Grades in the order Nutrition / Environment / Health / Behaviour.</caption>
+    <thead><tr><th>Welfare state</th><th>Grades N/E/H/B</th><th>Score per year</th></tr></thead>
+    <tbody>
+      <tr><td>Top (least bad)</td><td>5 / 7 / 7 / 8</td><td>-0.42</td></tr>
+      <tr><td>Mid (central)</td><td>6 / 8 / 8 / 9</td><td>-1.19</td></tr>
+      <tr><td>Bottom (worst)</td><td>7 / 9 / 9 / 9</td><td>-1.71</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tbl-scroll">
+  <table>
+    <caption>Mussel welfare states (standard EU commercial culture: Galician suspended raft, French <i>bouchot</i>, Dutch and Irish bottom culture). The standard commercial row is the central case.</caption>
+    <thead><tr><th>Welfare state</th><th>Grades N/E/H/B</th><th>Score per year</th></tr></thead>
+    <tbody>
+      <tr><td>Near-wild</td><td>4 / 4 / 5 / 4</td><td>+0.36</td></tr>
+      <tr><td>Neutral</td><td>5 / 6 / 6 / 5</td><td>+0.10</td></tr>
+      <tr class="hi"><td>Standard commercial (central)</td><td>6 / 6 / 7 / 6</td><td>-0.08</td></tr>
+      <tr><td>Precautionary</td><td>6 / 7 / 7 / 6</td><td>-0.15</td></tr>
+      <tr><td>Severe</td><td>7 / 8 / 8 / 7</td><td>-0.72</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The mussel central is finely balanced. Because the life scores close to the neutral line, a one-step change in the health-domain grade (7 versus 6) moves the whole-life cost roughly tenfold, from near zero to about EUR 0.65 per kg. This instability is why the mussel result is presented as a band rather than a point, and why an AQALY scoring by a bivalve welfare specialist is the proper next step before any figure is sealed.</p>
+
+<h3>Moral weights and their sources</h3>
+<p>Moral weight is the term that decides the result. The Moral Weight Project of Rethink Priorities scores exactly eleven farmed taxa, none of them a bivalve; its ladder runs from pigs at 0.515 of the human welfare range down through octopuses at 0.213 and silkworms at 0.002. Rethink Priorities gives the reason for the absence: octopuses are likely conscious, whereas the evidence that bivalves are conscious is thin. A targeted search confirmed that no organisation has published a numeric moral weight or probability of sentience for any bivalve, and the Birch et al. 2021 sentience review that underpins the octopus case restricted its scope to cephalopod molluscs and decapod crustaceans.</p>
+<div class="tbl-scroll">
+  <table>
+    <caption>Moral weights used (welfare range, human = 1). The mussel figure is a constructed neuron proxy; the octopus carries a published species estimate.</caption>
+    <thead><tr><th>Species and basis</th><th>Central</th><th>Range / brackets</th><th>Neuron count</th></tr></thead>
+    <tbody>
+      <tr><td>Octopus, species estimate (Rethink Priorities welfare range)</td><td>0.213</td><td>0.004 (5th) to 1.471 (95th)</td><td>&ndash;</td></tr>
+      <tr><td>Octopus, neuron proxy</td><td>0.0058</td><td>&ndash;</td><td>500 million</td></tr>
+      <tr class="hi"><td>Mussel, neuron proxy (no species estimate exists)</td><td>0.00000087</td><td>0.00000012 to 0.0000035</td><td>~75,000 (10,000 to 300,000)</td></tr>
+      <tr><td>Silkworm, comparator (Rethink Priorities lowest taxon)</td><td>0.002</td><td>&ndash;</td><td>&ndash;</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>No whole-organism neuron count is published for any bivalve, so the mussel count is built from the nearest primary data: a stereological study of a small bivalve (Tantiwisawaruji et al. 2022) reporting 12,000 to 68,000 neural cells per single ganglion, and a mytilid mussel relative (<i>Crenomytilus grayanus</i>, Kotsyuba et al. 2020) at about 61,714 cells in its largest ganglion. Backing out non-neuronal cells and summing across the three pairs of ganglia gives roughly 75,000 neurons, with the wide 10,000 to 300,000 bracket the primary source itself carries. The human count of 86 billion is from Azevedo et al. 2009; the octopus figure of about 500 million is from Young 1963. Two cautions travel with the proxy and are carried into the sensitivity range, not resolved: Rethink Priorities argues neuron count should not be a sole proxy for moral weight, and the proxy captures welfare capacity conditional on the animal being a subject at all, which for bivalves is itself in doubt.</p>
+
+<h3>Prices, counts and durations, with sources</h3>
+<div class="tbl-scroll">
+  <table>
+    <caption>Market and biological inputs. First-sale (ex-vessel or ex-farm) prices, 2025 basis.</caption>
+    <thead><tr><th>Input</th><th>Octopus</th><th>Mussel</th></tr></thead>
+    <tbody>
+      <tr><td>First-sale price</td><td>~EUR 10 per kg</td><td>~EUR 1.00 per kg</td></tr>
+      <tr><td>Price range and vintage</td><td>7 to 10.5 per kg (wild first-sale, 2020)</td><td>0.60 to 1.70 per kg (concrete points 2008 to 2013)</td></tr>
+      <tr><td>Animals per kg</td><td>0.33 (about 3 kg each)</td><td>40 (about 25 g each; band 25 to 55)</td></tr>
+      <tr><td>Life scored</td><td>1 year</td><td>1.5 years (range 1.0 to 2.0)</td></tr>
+      <tr><td>Price source</td><td>EUMOFA, <i>Octopus in the EU</i> (2020)</td><td>EUMOFA mussel price-structure analysis; counts cross-checked to Eurostat aquaculture statistics</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The octopus price denominator is a wild-caught first-sale figure standing in for a farmed product that has never been sold, an unresolved question that belongs to the octopus account rather than this note. The mussel price is corroborated across searches but not yet confirmed against the source document, because the EU market observatory domain blocks the fetch tools; a manual download is needed before it ships in a client deliverable. The mussel count carries a genuine spread: the official EU stakeholder figures imply about 25 per kg, while Eurostat-derived and biometric counts give 40 to 55 per kg. The model uses 40 per kg, a linear multiplier carried through the sensitivity range.</p>
+
+<h3>Worked example (the central mussel figure, end to end)</h3>
+<div class="eq">standard commercial state 6/6/7/6  &rarr;  S = -0.084 per year
+cost per kg = |S| &times; L &times; w &times; V &times; n
+            = 0.084 &times; 1.5 &times; 0.00000087 &times; 147,000 &times; 40
+            = EUR 0.65 per kg   <span class="c">// = 0.65&times; the EUR 1.00 first-sale price</span>
+sentience-adjusted (&times; P = 3%)  =  EUR 0.02 per kg  <span class="c">// about 2% of price</span></div>
+
+<h3>Results</h3>
+<div class="tbl-scroll">
+  <table>
+    <caption>Table 1. Mussel welfare cost (EUR per kg) and multiple of the EUR 1.00 first-sale price, by welfare state and moral weight. At the central price the EUR figure equals the multiple of price. Only the first three columns use the neuron proxy; the last two bound how far a different moral-weight assumption would move the result.</caption>
+    <thead><tr><th>Welfare state (score/yr)</th><th>Neuron 10k (low)</th><th>Neuron 75k (central)</th><th>Neuron 300k (high)</th><th>Silkworm &times; P 5%</th><th>Silkworm, certain</th></tr></thead>
+    <tbody>
+      <tr><td>Near-wild (+0.36)</td><td>0.36</td><td>2.73</td><td>10.9</td><td>314</td><td>6,271</td></tr>
+      <tr><td>Neutral (+0.10)</td><td>0.10</td><td>0.74</td><td>2.96</td><td>85</td><td>1,694</td></tr>
+      <tr class="hi"><td>Standard commercial (-0.08)</td><td>0.09</td><td>0.65</td><td>2.59</td><td>74</td><td>1,482</td></tr>
+      <tr><td>Precautionary (-0.15)</td><td>0.15</td><td>1.12</td><td>4.50</td><td>129</td><td>2,578</td></tr>
+      <tr><td>Severe (-0.72)</td><td>0.74</td><td>5.57</td><td>22.3</td><td>639</td><td>12,775</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Rows with a positive score describe a net-positive life, so the cost there is the distance from an ideal life, not a realised harm; in those cases the robust harm is the slaughter alone, about EUR 0.0003 per kg under the neuron proxy, or 0.03% of price. At the neuron-proxy central setting and the standard commercial grading the whole-life cost is about EUR 0.65 per kg. The break-even moral weight confirms the direction: at this grading the cost matches price only when the moral weight reaches about 0.0000014, above the central neuron proxy of 0.00000087, so the proxy puts the cost below price. A move to a species-style weight is what would push it above.</p>
+
+<div class="tbl-scroll">
+  <table>
+    <caption>Table 2. Welfare-cost comparison, farmed octopus and farmed mussel.</caption>
+    <thead><tr><th>Dimension</th><th>Farmed octopus</th><th>Farmed mussel</th></tr></thead>
+    <tbody>
+      <tr><td>Moral weight (human = 1)</td><td>0.213 species; 0.0058 neuron proxy</td><td>0.00000087 neuron proxy; no species estimate</td></tr>
+      <tr><td>Farmed-life score per year</td><td>-0.42 to -1.71 (worse than death)</td><td>+0.36 to -0.72 (straddles neutral)</td></tr>
+      <tr><td>Animals per kg</td><td>0.33</td><td>40</td></tr>
+      <tr><td>First-sale price (2025)</td><td>~EUR 10 per kg</td><td>~EUR 1.00 per kg</td></tr>
+      <tr><td>Welfare cost, neuron proxy</td><td>EUR 118 to 486 per kg (12 to 49&times;)</td><td>EUR 0.65 per kg central (0.1 to 1.1&times;)</td></tr>
+      <tr><td>Welfare cost, species weight</td><td>EUR 4,300 to 17,800 per kg (430 to 1,800&times;)</td><td>no species estimate</td></tr>
+      <tr class="hi"><td>Cost a multiple of price?</td><td>yes, at every setting</td><td>no under the neuron proxy</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The gap between the two animals is roughly two to three orders of magnitude and comes from two compounding factors that both cut the mussel cost, offset by one that partly restores it. Moral weight falls by about 244,000 times from octopus to mussel, and the welfare state moves from clearly worse than death to roughly neutral. Against these, the mussel carries about 120 times more animals per kg, which holds the per-kg cost at a meaningful fraction of price rather than a negligible one. The octopus result is robust: it exceeds price by at least 12 times even at its most conservative presented corner. The mussel result is not: it exceeds price only if the neuron proxy is set aside in favour of a moral weight for which no evidence exists.</p>
+
+<h3>What would change the conclusion</h3>
+<p>The conclusion that mussel welfare cost is manageable depends on the neural-weight proxy and on a low probability of sentience. It moves toward octopus-like multiples only under an assumption the evidence weighs against: granting a sessile animal with three pairs of ganglia and no central brain a silkworm-level welfare range (0.002), which at a 5% probability of sentience lifts the cost to about 74 to 130 times price. A third uncertainty is more fundamental than the moral weight and does not resolve in either direction: whether a welfare instrument calibrated on birds, mammals and cephalopods can validly score a bivalve at all. This is not a probability that can be discounted like sentience; it is a limit on what the whole construction can claim, and it is the reason the mussel figures are conditional upper bounds rather than expected costs.</p>
+
+<h3>Caveats and what was not verified</h3>
+<ul class="notes">
+  <li>The mussel moral weight is a proxy, not a measured welfare range, and the neuron count is constructed from cross-species transfer, not published for any mussel. The 10,000 to 300,000 bracket is carried in full.</li>
+  <li>Instrument portability is the largest unquantified uncertainty. Applying a vertebrate-calibrated framework to a bivalve of doubtful sentience is a stretch the sentience discount does not capture, so every mussel figure is a conditional upper bound.</li>
+  <li>The welfare gradings are the author's judgment anchored to the farming evidence, not an expert elicitation, on both the octopus and the mussel side. An AQALY scoring by a species welfare specialist is the proper next step before any figure is treated as sealed.</li>
+  <li>The probability of sentience is a reasoned central within a contested 1 to 5% range; no published bivalve figure exists. Combining a neuron proxy with a sentience discount partly double-counts the same simple-nervous-system evidence, so the expected value is a lower anchor.</li>
+  <li>Price is stale and uncertain on both sides, and several sources were reachable only through search snippets or mirror proxies because the primary domains block the fetch tools. The decision-critical claims carry a verbatim quote in the working record, and the snippet-tier ones need one manual browser confirmation before a quote ships.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<p style="font-size:15px;color:var(--muted);margin-bottom:6px">Citations resolved and cross-checked against DOIs, PubMed and publisher pages. Two items (the EUMOFA price documents) reached only at search-snippet tier because the market-observatory domain blocks automated retrieval, and are flagged for a manual confirmation before any figure ships.</p>
+<div class="refs">
+
+<p style="margin:16px 0 4px;font-weight:650;color:var(--ink)">Method and monetary value</p>
+<ol>
+  <li>Espinosa, R., Browning, H., &amp; Treich, N. (2025). <i>Animal Quality-Adjusted Life Year (AQALY)</i> (SSRN Working Paper No.&nbsp;5255360). <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5255360">papers.ssrn.com/abstract=5255360</a> <span class="tier">working paper</span></li>
+  <li>Budolfson, M., Espinosa, R., Fischer, B., &amp; Treich, N. (2024). Monetizing animal welfare impacts for benefit&ndash;cost analysis. <i>Journal of Benefit-Cost Analysis, 15</i>(S1), 206&ndash;223. <a href="https://doi.org/10.1017/bca.2024.19">https://doi.org/10.1017/bca.2024.19</a> <span class="tier">peer-reviewed</span></li>
+  <li>T&eacute;hard, B., Detournay, B., Borget, I., Roze, S., &amp; de Pouvourville, G. (2020). Value of a QALY for France: A new approach to propose acceptable reference values. <i>Value in Health, 23</i>(8), 985&ndash;993. <a href="https://doi.org/10.1016/j.jval.2020.04.001">https://doi.org/10.1016/j.jval.2020.04.001</a> <span class="tier">peer-reviewed</span> &ndash; source of the EUR&nbsp;147,000 lower-bound QALY value (VSQ EUR&nbsp;147,093 at a 2.5% discount rate).</li>
+</ol>
+
+<p style="margin:16px 0 4px;font-weight:650;color:var(--ink)">Moral weight and sentience</p>
+<ol start="4">
+  <li>Rethink Priorities. (2022). <i>Welfare range estimates</i> (Moral Weight Project). <a href="https://rethinkpriorities.org/research-area/welfare-range-estimates/">rethinkpriorities.org/research-area/welfare-range-estimates</a> <span class="tier">institutional</span> &ndash; welfare-range figures verified (pigs 0.515, chickens 0.332, octopuses 0.213, silkworms 0.002); the characterization of bivalve sentience is paraphrased and its exact source page was not confirmed.</li>
+  <li>Birch, J., Burn, C., Schnell, A., Browning, H., &amp; Crump, A. (2021). <i>Review of the evidence of sentience in cephalopod molluscs and decapod crustaceans</i>. London School of Economics and Political Science (commissioned by Defra). <a href="https://www.lse.ac.uk/business/consulting/reports/review-of-the-evidence-of-sentiences-in-cephalopod-molluscs-and-decapod-crustaceans">LSE report page</a> <span class="tier">institutional</span></li>
+  <li>Schnell, A. K., Browning, H., Crump, A., Burn, C. C., &amp; Birch, J. (2026). Sentience in cephalopod molluscs: An updated assessment. <i>Biological Reviews, 101</i>, 1311&ndash;1333. <a href="https://doi.org/10.1002/brv.70125">https://doi.org/10.1002/brv.70125</a> <span class="tier">peer-reviewed</span></li>
+</ol>
+
+<p style="margin:16px 0 4px;font-weight:650;color:var(--ink)">Neuron counts</p>
+<ol start="7">
+  <li>Tantiwisawaruji, S., Rocha, M. J., Silva, A., Pardal, M. A., Kovitvadhi, U., &amp; Rocha, E. (2022). A stereological study of the three types of ganglia of male, female, and undifferentiated <i>Scrobicularia plana</i> (Bivalvia). <i>Animals, 12</i>(17), 2248. <a href="https://doi.org/10.3390/ani12172248">https://doi.org/10.3390/ani12172248</a> <span class="tier">peer-reviewed</span></li>
+  <li>Kotsyuba, E., Kalachev, A., Kameneva, P., &amp; Dyachuk, V. (2020). Distribution of molecules related to neurotransmission in the nervous system of the mussel <i>Crenomytilus grayanus</i>. <i>Frontiers in Neuroanatomy, 14</i>, 35. <a href="https://doi.org/10.3389/fnana.2020.00035">https://doi.org/10.3389/fnana.2020.00035</a> <span class="tier">peer-reviewed</span></li>
+  <li>Azevedo, F. A. C., Carvalho, L. R. B., Grinberg, L. T., Farfel, J. M., Ferretti, R. E. L., Leite, R. E. P., Jacob Filho, W., Lent, R., &amp; Herculano-Houzel, S. (2009). Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. <i>Journal of Comparative Neurology, 513</i>(5), 532&ndash;541. <a href="https://doi.org/10.1002/cne.21974">https://doi.org/10.1002/cne.21974</a> <span class="tier">peer-reviewed</span> &ndash; source of the 86&nbsp;billion human-neuron figure.</li>
+  <li>Young, J. Z. (1963). The numbers and sizes of nerve cells in <i>Octopus</i>. <i>Proceedings of the Zoological Society of London, 140</i>(2), 229&ndash;254. <a href="https://doi.org/10.1111/j.1469-7998.1963.tb01862.x">https://doi.org/10.1111/j.1469-7998.1963.tb01862.x</a> <span class="tier">peer-reviewed</span> &ndash; source of the ~500&nbsp;million octopus-neuron figure.</li>
+</ol>
+
+<p style="margin:16px 0 4px;font-weight:650;color:var(--ink)">Welfare burden and husbandry</p>
+<ol start="11">
+  <li>Aquaculture Advisory Council. (2024). <i>Recommendation on molluscan welfare</i>. <a href="https://aac-europe.org/wp-content/uploads/2024/11/1-AAC-Recommendation-on-Molluscan-Welfare.pdf">aac-europe.org (PDF)</a> <span class="tier">institutional</span> &ndash; document located and live; the exact quoted husbandry wording was not pulled from the full text and needs a manual confirmation before any verbatim quote.</li>
+  <li>Schotanus, J., van de Vis, H., &amp; Steins, N. (2022). <i>Welfare of bivalves in aquaculture? A first literature scan and plan for a comprehensive search</i> (Wageningen Marine Research Report No.&nbsp;C057/22). Wageningen University &amp; Research. <a href="https://doi.org/10.18174/577988">https://doi.org/10.18174/577988</a> <span class="tier">institutional</span></li>
+</ol>
+
+<p style="margin:16px 0 4px;font-weight:650;color:var(--ink)">Prices and volume</p>
+<ol start="13">
+  <li>EUMOFA. (2020). <i>Octopus in the EU: Price structure in the supply chain</i> (Case study). European Market Observatory for Fisheries and Aquaculture Products. <a href="https://eumofa.eu/documents/20178/393194/PTAT+Octopus_EN.pdf">eumofa.eu (PDF)</a> <span class="tier">institutional &middot; snippet-tier</span> &ndash; first-sale prices at search-snippet tier only; manual download pending.</li>
+  <li>EUMOFA. (n.d.). <i>Fresh mussels: Price structure in the supply chain</i> (Case study). European Market Observatory for Fisheries and Aquaculture Products. <a href="https://eumofa.eu/documents/20178/523877/PTAT_Mussels_FV_EN.pdf">eumofa.eu (PDF)</a> <span class="tier">institutional &middot; snippet-tier</span> &ndash; first-sale range at search-snippet tier only; manual download pending.</li>
+  <li>Eurostat. (2023). <i>Aquaculture production by species</i> [Dataset fish_aq2a]. <a href="https://ec.europa.eu/eurostat/databrowser/view/fish_aq2a/default/table">ec.europa.eu/eurostat (fish_aq2a)</a> <span class="tier">institutional</span> &ndash; used to cross-check EU mussel output and the animals-per-kg count.</li>
+</ol>
+
+</div>
+
+<div class="footer">
+  <p>Working note prepared for the octopus full-cost account (Compassion in World Farming), 9 July 2026. Method, model and full working record: <code>Projects/octopuses/2026-07-09_mussel_comparison/</code>. The welfare-cost engine reproduces the published octopus benchmark to the digit; a module-verifier pass on the model logic and transfer discipline has been applied. This is a working benchmark, not a sealed estimate: the welfare gradings need a species welfare specialist, and the prices need a manual source confirmation. Claude Code used for drafting.</p>
+  <p><button id="ttoggle" style="font:inherit;color:var(--mussel);background:none;border:1px solid var(--line2);border-radius:5px;padding:3px 9px;cursor:pointer">Toggle light / dark</button></p>
+</div>
+
+</div>
+
+<script>
+  (function(){
+    var b=document.getElementById('ttoggle');
+    b.addEventListener('click',function(){
+      var r=document.documentElement;
+      var cur=r.getAttribute('data-theme');
+      if(!cur){ cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'; }
+      r.setAttribute('data-theme', cur==='dark'?'light':'dark');
+    });
+  })();
+</script>
